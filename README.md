@@ -6,12 +6,62 @@ window, with an animated neon menu and automatically saved high scores.
 *(Python's modern stand-in for the old Flash-game era: pick a game from a
 bright menu and play instantly.)*
 
-## Run it
+## Install
+
+**Requirements:** Python 3.9+ (tested on 3.14).
+
+- The **web edition** runs on the bare standard library — no packages at all.
+- The **desktop edition** needs pygame-ce (`pip install -r requirements.txt`).
+  Prebuilt wheels exist for Windows, macOS and Linux, so no SDL or other
+  system libraries are required.
+
+### Linux
 
 ```bash
-pip install -r requirements.txt   # installs pygame-ce (works on Python 3.14)
-python main.py
+sudo apt install python3 python3-venv python3-pip   # Debian / Ubuntu
+# sudo dnf install python3 python3-pip              # Fedora
+# sudo pacman -S python                            # Arch
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
+
+### macOS
+
+```bash
+brew install python            # or grab an installer from python.org
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Windows
+
+```powershell
+winget install Python.Python.3.12   # or the python.org installer —
+                                    # tick "Add python.exe to PATH"
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+The two terminal extras (`bricks.py`, `pacman_terminal.py`) use `curses`,
+which ships with Linux/macOS — on Windows run
+`pip install windows-curses` first.
+
+### Run it
+
+```bash
+python main.py      # desktop arcade (pygame window)
+python webapp.py    # browser edition — picks a free port, opens your browser
+python bricks.py    # terminal Tetris   (any console)
+python pacman_terminal.py   # terminal Pac-Man (needs ≥ 61×24 console)
+```
+
+On Linux you can also run the web edition as an auto-start service and expose
+it over your tailnet — see [Run as an auto-start service](#run-as-an-auto-start-service-systemd)
+below.
 
 ## The games
 
@@ -85,6 +135,8 @@ the card trio uses basic strategy / rank counting / suit management, and so on.
 
 ```
 main.py                  entry point + menu/game/game-over state machine
+bricks.py                terminal Tetris (curses, stdlib only)
+pacman_terminal.py       terminal Pac-Man (curses, stdlib only)
 arcade/
   base.py                Game base class, fonts, gradients, particles
   cards.py               shared deck + neon card art for the card trio
@@ -103,6 +155,7 @@ deploy/
   setup-tailscale.sh     expose over tailnet via tailscale serve (HTTPS+cert)
 smoke_test.py            headless "doesn't crash" fuzz test
 test_logic.py            headless gameplay-mechanics tests
+test_demo.py             demo-mode bots: all 14 games play without crashing
 test_webapp.py           end-to-end HTTP tests for the web edition
 ```
 
