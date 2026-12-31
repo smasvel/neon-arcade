@@ -1,0 +1,14 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+
+# Runtime data — accounts, scores, logs: never commit
+webdata/
+highscores.json
+scores.json
+users.json
+*.migrated
+*.log
+
+# Personal launch shortcuts (machine-specific, may contain private URLs)
+*.url

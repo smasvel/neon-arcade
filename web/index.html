@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ============================ sign in / first-run setup ============ -->
+  <div id="auth-screen" class="screen hidden">
+    <div class="auth-card">
+      <h1 class="rainbow-title">NEON ARCADE</h1>
+      <p id="auth-subtitle" class="auth-subtitle">Sign in to play</p>
+      <form id="auth-form" autocomplete="on">
+        <label>User ID
+          <input id="auth-user" name="username" autocomplete="username"
+                 required maxlength="20" spellcheck="false">
+        </label>
+        <label>Password
+          <input id="auth-pass" name="password" type="password"
+                 autocomplete="current-password" required>
+        </label>
+        <label id="confirm-row" class="hidden">Confirm password
+          <input id="auth-pass2" type="password"
+                 autocomplete="new-password">
+        </label>
+        <div id="auth-error" class="error hidden"></div>
+        <button id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="hint">First visit? The first account created here becomes
+        the <strong>admin</strong>.</p>
+    </div>
+  </div>
+
+  <!-- ============================ main menu ============================ -->
+  <div id="menu-screen" class="screen hidden">
+    <header class="menu-header">
+      <h1 class="rainbow-title small">NEON ARCADE</h1>
+      <div class="user-chip">
+        <span id="whoami"></span>
+        <button id="admin-btn" class="chip-btn hidden" title="View all users' scores">All scores</button>
+        <button id="logout-btn" class="chip-btn">Log out</button>
+      </div>
+    </header>
+    <div class="speed-row" role="group" aria-label="Speed level">
+      <span class="speed-label">SPEED</span>
+      <button type="button" class="speed-pill" data-level="Beginner">Beginner</button>
+      <button type="button" class="speed-pill" data-level="Mid">Mid</button>
+      <button type="button" class="speed-pill" data-level="Expert">Expert</button>
+    </div>
+    <div id="game-cards"></div>
+    <footer class="menu-footer">Pick a speed &amp; a game &middot; hit <strong>▶ demo</strong> on any card to watch the bot play &middot; high scores are saved to your account</footer>
+  </div>
+
+  <!-- ======================= admin: everyone's scores ================== -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>All players</h2>
+      <div id="admin-table"></div>
+      <form id="add-user-form" class="add-user" autocomplete="off">
+        <h3>Add a player</h3>
+        <div class="add-user-row">
+          <input id="new-user" placeholder="user ID" required maxlength="20"
+                 spellcheck="false" aria-label="New user ID">
+          <input id="new-pass" type="password" placeholder="password (min 4 chars)"
+                 required minlength="4" aria-label="New password">
+          <button type="submit" class="neon-btn small-btn">Add</button>
+        </div>
+        <div id="add-user-msg" class="msg hidden"></div>
+      </form>
+      <button id="admin-close" class="neon-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- ============================== gameplay =========================== -->
+  <div id="game-screen" class="screen hidden">
+    <div class="game-bar">
+      <button id="back-btn" class="neon-btn small-btn">&#8592; Menu</button>
+      <span id="game-title"></span>
+      <span class="bar-right">
+        <span id="game-best"></span>
+        <button id="demo-btn" class="chip-btn" title="Toggle the auto-play bot (T)">▶ Demo</button>
+      </span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+      <!-- demo-mode overlays: how-to strip (first 8 s) + persistent badge -->
+      <div id="demo-strip" class="hidden"><span id="demo-strip-text"></span></div>
+      <button id="demo-badge" class="hidden" title="Click to take over">● DEMO &middot; tap or T to take over</button>
+      <div id="game-overlay" class="overlay hidden">
+        <h2 id="overlay-status"></h2>
+        <p id="overlay-score"></p>
+        <p id="overlay-best"></p>
+        <p id="overlay-speed"></p>
+        <div class="overlay-buttons">
+          <button id="retry-btn" class="neon-btn">Play again</button>
+          <button id="to-menu-btn" class="neon-btn alt">Back to menu</button>
+        </div>
+      </div>
+    </div>
+    <p id="game-help" class="help"></p>
+    <!-- on-screen controls for phones/tablets (shown via CSS on touch devices) -->
+    <div id="touch-controls">
+      <div class="tc-dpad" aria-label="Direction pad">
+        <button type="button" class="tc-btn tc-up"    data-code="ArrowUp"    aria-label="Up">&#9650;</button>
+        <button type="button" class="tc-btn tc-left"  data-code="ArrowLeft"  aria-label="Left">&#9664;</button>
+        <button type="button" class="tc-btn tc-right" data-code="ArrowRight" aria-label="Right">&#9654;</button>
+        <button type="button" class="tc-btn tc-down"  data-code="ArrowDown"  aria-label="Down">&#9660;</button>
+      </div>
+      <button type="button" class="tc-btn tc-action" data-code="Space"
+              aria-label="Action">A</button>
+    </div>
+  </div>
+
+  <script src="/js/engine.js"></script>
+  <script src="/js/cards.js"></script>
+  <script src="/js/snake.js"></script>
+  <script src="/js/pong.js"></script>
+  <script src="/js/breakout.js"></script>
+  <script src="/js/flappy.js"></script>
+  <script src="/js/mole.js"></script>
+  <script src="/js/spaceinvaders.js"></script>
+  <script src="/js/game2048.js"></script>
+  <script src="/js/simon.js"></script>
+  <script src="/js/dodgerain.js"></script>
+  <script src="/js/stacktower.js"></script>
+  <script src="/js/f1racer.js"></script>
+  <script src="/js/blackjack.js"></script>
+  <script src="/js/higherlower.js"></script>
+  <script src="/js/crazyeights.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

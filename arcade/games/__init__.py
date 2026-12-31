@@ -1,0 +1,1 @@
+"""The individual mini-games."""
